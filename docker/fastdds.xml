@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fast DDS profile: with the default RTPS port mapping (7400 + 250*domain) ROS_DOMAIN_ID > 232
+     overflows the UDP port range ("Calculated port number is too high"). The replication must use
+     ROS_DOMAIN_ID=354, so the domain gain is lowered to 100 (port = 7400 + 100*domain + offsets,
+     i.e. ~42800 for domain 354). All participants that should talk to each other must use this profile. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <participant profile_name="default_participant" is_default_profile="true">
+    <rtps>
+      <port>
+        <portBase>7400</portBase>
+        <domainIDGain>100</domainIDGain>
+        <participantIDGain>2</participantIDGain>
+      </port>
+    </rtps>
+  </participant>
+</profiles>
